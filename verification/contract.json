@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 2326 RTSP 播放会话状态机（INIT/READY/PLAYING/TEARDOWN）：严格 CSeq 单调递增、会话迁移与 NPT 范围校验。",
+  "domain": "四种会话状态、SETUP/PLAY/PAUSE/TEARDOWN 命令、CSeq 递增与 NPT 起止范围组合。",
+  "mutant": [
+    "cseq <= st.last_cseq",
+    "cseq < st.last_cseq"
+  ]
+}
