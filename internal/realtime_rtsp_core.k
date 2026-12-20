@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_rtsp_core;
 import std;
 
 // Cmd: 1=SETUP, 2=PLAY, 3=PAUSE, 4=TEARDOWN

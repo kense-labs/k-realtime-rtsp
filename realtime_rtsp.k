@@ -1,6 +1,6 @@
 namespace realtime_rtsp;
 import std;
-import .internal.core;
+import .internal.realtime_rtsp_core;
 
 // State: 0=INIT, 1=READY, 2=PLAYING, 3=CLOSED
 struct RtspSession {
@@ -29,7 +29,7 @@ fn rtsp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn play_session(st: RtspSession&, cmd: i64, cseq: i64, npt_start_ms: i64) -> RtspResult {
-    if !core::valid_cmd(cmd) || cseq <= st.last_cseq {
+    if !realtime_rtsp_core::valid_cmd(cmd) || cseq <= st.last_cseq {
         return RtspResult { ok: false, rc: 1, status: 400, state: st.state };
     }
     if npt_start_ms < 0 {
