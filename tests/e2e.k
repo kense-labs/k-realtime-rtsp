@@ -23,5 +23,20 @@ fn main() {
     // 03: isolated replay
     let r3 = realtime_rtsp::play_session(s2, 2, 3, 0);
     assert(r3.ok && r3.state == 2);
+    // diagnostic coverage
+    assert(realtime_rtsp::rtsp_diagnostic(0) == "ok");
+    assert(realtime_rtsp::rtsp_diagnostic(1) == "invalid_rtsp_command_or_cseq");
+    assert(realtime_rtsp::rtsp_diagnostic(2) == "method_not_valid_in_this_state_455");
+    assert(realtime_rtsp::rtsp_diagnostic(3) == "invalid_npt_range_457");
+    assert(realtime_rtsp::rtsp_diagnostic(99) == "unknown_rtsp_error");
+    assert(realtime_rtsp::rtsp_diagnostic(-1) == "unknown_rtsp_error");
+    // edge coverage
+    let e4 = realtime_rtsp::play_session(s2, 1, 4, 0);
+    assert(!e4.ok && e4.rc == 2 && e4.status == 455);
+    assert(realtime_rtsp::play_session(s2, 3, 5, 0).ok);
+    let e5 = realtime_rtsp::play_session(s2, 3, 6, 0);
+    assert(!e5.ok && e5.rc == 2 && e5.status == 455);
+    let e6 = realtime_rtsp::play_session(s, 4, 5, 0);
+    assert(!e6.ok && e6.rc == 2 && e6.status == 455);
     print("E2E OK");
 }
