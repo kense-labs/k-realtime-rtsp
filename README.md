@@ -1,6 +1,6 @@
 # k-realtime-rtsp
 
-K0552 · 播放会话控制 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0552 · 播放会话控制 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 2326 RTSP 播放会话状态机（INIT/READY/PLAYING/TEARDOWN）：严格 CSeq 单调递增、会话迁移与 NPT 范围校验。
 
@@ -11,7 +11,7 @@ RFC 2326 RTSP 播放会话状态机（INIT/READY/PLAYING/TEARDOWN）：严格 CS
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_rtsp;`：
 
 ```sh
-k add kense-labs/k-realtime-rtsp --version "^0.1.0"
+k add kense-labs/k-realtime-rtsp --version "^0.1.1"
 k lock
 k audit
 ```
