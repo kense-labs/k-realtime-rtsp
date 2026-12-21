@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `5bdd2c9a3f01adcbf975db16eb9dd475afe5eeff`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e817cd3e93499f2c7cc49ef0e7c87124921002a5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 2326 RTSP 播放会话状态机（INIT/READY/PLAYING/TEARDOWN）：严格 CSeq 单调递增、会话迁移与 NPT 范围校验。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 7 个，为假的有 25 个。
 - 输入边界为四种会话状态、SETUP/PLAY/PAUSE/TEARDOWN 命令、CSeq 递增与 NPT 起止范围组合。
