@@ -16,11 +16,11 @@ struct RtspResult {
     state:  i64  = 0,
 }
 
-fn new_session() -> RtspSession {
+inline fn new_session() -> RtspSession {
     return RtspSession { state: 0, last_cseq: 0, npt_pos_ms: 0 };
 }
 
-fn rtsp_diagnostic(rc: i64) -> const u8[:] {
+inline fn rtsp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_rtsp_command_or_cseq"; }
     if rc == 2 { return "method_not_valid_in_this_state_455"; }
@@ -28,7 +28,7 @@ fn rtsp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_rtsp_error";
 }
 
-fn play_session(st: RtspSession&, cmd: i64, cseq: i64, npt_start_ms: i64) -> RtspResult {
+inline fn play_session(st: RtspSession&, cmd: i64, cseq: i64, npt_start_ms: i64) -> RtspResult {
     if !realtime_rtsp_core::valid_cmd(cmd) || cseq <= st.last_cseq {
         return RtspResult { ok: false, rc: 1, status: 400, state: st.state };
     }
